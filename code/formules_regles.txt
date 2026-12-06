@@ -1,0 +1,10 @@
+Règle de validation Clinic__c – Clinic_Name_Min_5_Lettres
+NOT(REGEX(Clinic_Name__c, "^(.*[A-Za-zÀ-ÿ].*){5,}$"))
+Message : Le nom de la clinique doit contenir au moins 5 lettres.
+
+Règle de validation Pharmaceutical_Item__c – Quantity_In_Stock_Sup_5
+OR(ISBLANK(Quantity_In_Stock__c), Quantity_In_Stock__c <= 5)
+Message : La quantité en stock doit être supérieure à 5.
+
+Processus d'approbation Approbation_Fentanyl – critère d'entrée
+CONTAINS(LOWER(Drug_Name__c), "fentanyl")

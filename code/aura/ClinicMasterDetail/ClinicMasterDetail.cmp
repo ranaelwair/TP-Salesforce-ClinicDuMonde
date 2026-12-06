@@ -1,0 +1,21 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes" description="ClinicDuMonde : cliniques (master) et items pharmaceutiques (detail)">
+    <div class="slds-page-header slds-m-bottom_medium">
+        <h1 class="slds-page-header__title">ClinicDuMonde &ndash; Cliniques et items pharmaceutiques</h1>
+        <p class="slds-text-body_small">Composants Lightning : recherche, liste des cliniques (master), items (détail)</p>
+    </div>
+    <div class="slds-grid slds-gutters slds-wrap">
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+            <div class="slds-box slds-theme_default">
+                <c:CliniqueRecherche/>
+                <div class="slds-m-top_small">
+                    <c:CliniqueListe/>
+                </div>
+            </div>
+        </div>
+        <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+            <div class="slds-box slds-theme_default">
+                <c:CliniqueDetail/>
+            </div>
+        </div>
+    </div>
+</aura:component>

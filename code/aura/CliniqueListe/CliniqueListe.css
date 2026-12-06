@@ -1,0 +1,11 @@
+.THIS .clinique {
+    cursor: pointer;
+    margin-bottom: 4px;
+}
+.THIS .clinique:hover {
+    background-color: #f3f3f3;
+}
+.THIS .selected {
+    background-color: #e5f0fb;
+    border-left: 4px solid #0176d3;
+}

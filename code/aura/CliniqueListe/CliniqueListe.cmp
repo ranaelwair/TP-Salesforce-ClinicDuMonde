@@ -1,0 +1,33 @@
+<aura:component controller="ClinicControleur" description="Liste des cliniques (master)">
+    <aura:attribute name="cliniques" type="Clinic__c[]"/>
+    <aura:attribute name="selectedId" type="String"/>
+    <aura:attribute name="errorMessage" type="String"/>
+    <aura:attribute name="charge" type="Boolean" default="false"/>
+    <aura:attribute name="derniereRecherche" type="String"/>
+    <aura:registerEvent name="cliniqueSelectionnee" type="c:CliniqueSelectionnee"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="c:RechercheCliniqueChange" action="{!c.rechercheChange}"/>
+
+    <aura:if isTrue="{!not(empty(v.errorMessage))}">
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">{!v.errorMessage}</div>
+    </aura:if>
+
+    <aura:if isTrue="{!not(v.charge)}">
+        <p class="slds-p-around_small slds-text-color_weak">Chargement des cliniques...</p>
+    </aura:if>
+    <aura:if isTrue="{!and(v.charge, empty(v.cliniques))}">
+        <p class="slds-p-around_small slds-text-color_weak">Aucune clinique trouvée.</p>
+    </aura:if>
+
+    <ul class="slds-has-dividers_around-space">
+        <aura:iteration items="{!v.cliniques}" var="cl">
+            <li class="{!'slds-item clinique' + (cl.Id == v.selectedId ? ' selected' : '')}"
+                data-id="{!cl.Id}" data-name="{!cl.Clinic_Name__c}" onclick="{!c.selectionner}">
+                <p class="slds-text-heading_small">{!cl.Clinic_Name__c}</p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    {!cl.Name} &middot; {!cl.Total_Pharmaceutical_Items__c} item(s)
+                </p>
+            </li>
+        </aura:iteration>
+    </ul>
+</aura:component>

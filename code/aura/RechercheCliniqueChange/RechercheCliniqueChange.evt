@@ -1,0 +1,3 @@
+<aura:event type="APPLICATION" description="Texte saisi dans la barre de recherche des cliniques">
+    <aura:attribute name="searchKey" type="String"/>
+</aura:event>

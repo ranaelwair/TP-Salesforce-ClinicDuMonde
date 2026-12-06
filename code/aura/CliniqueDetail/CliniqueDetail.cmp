@@ -1,0 +1,53 @@
+<aura:component controller="ClinicControleur" description="Items pharmaceutiques de la clinique choisie (detail)">
+    <aura:attribute name="clinicName" type="String"/>
+    <aura:attribute name="items" type="Pharmaceutical_Item__c[]"/>
+    <aura:attribute name="errorMessage" type="String"/>
+    <aura:handler event="c:CliniqueSelectionnee" action="{!c.cliniqueSelectionnee}"/>
+
+    <aura:if isTrue="{!empty(v.clinicName)}">
+        <p class="slds-p-around_medium slds-text-color_weak">
+            Choisissez une clinique dans la liste pour voir ses items pharmaceutiques.
+        </p>
+        <aura:set attribute="else">
+            <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                Items pharmaceutiques &ndash; {!v.clinicName} ({!v.items.length})
+            </h2>
+
+            <aura:if isTrue="{!not(empty(v.errorMessage))}">
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">{!v.errorMessage}</div>
+            </aura:if>
+
+            <aura:if isTrue="{!empty(v.items)}">
+                <p class="slds-text-color_weak">Aucun item pharmaceutique pour cette clinique.</p>
+                <aura:set attribute="else">
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr class="slds-text-title_caps">
+                                <th>Numéro</th>
+                                <th>Médicament</th>
+                                <th>Fournisseur</th>
+                                <th>Quantité</th>
+                                <th>Dosage</th>
+                                <th>Administration</th>
+                                <th>Coût</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <aura:iteration items="{!v.items}" var="it">
+                                <tr>
+                                    <td>{!it.Name}</td>
+                                    <td>{!it.Drug_Name__c}</td>
+                                    <td>{!it.Supplier__r.Supplier_Short_Name__c}</td>
+                                    <td>{!it.Quantity_In_Stock__c}</td>
+                                    <td>{!it.Dosage__c}</td>
+                                    <td>{!it.Method_of_Administration__c}</td>
+                                    <td><lightning:formattedNumber value="{!it.Drug_Cost__c}" style="currency" currencyCode="CAD"/></td>
+                                </tr>
+                            </aura:iteration>
+                        </tbody>
+                    </table>
+                </aura:set>
+            </aura:if>
+        </aura:set>
+    </aura:if>
+</aura:component>

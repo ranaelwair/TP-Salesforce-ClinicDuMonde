@@ -1,0 +1,11 @@
+<aura:component description="Barre de recherche des cliniques">
+    <aura:registerEvent name="rechercheChange" type="c:RechercheCliniqueChange"/>
+    <div class="slds-form-element">
+        <label class="slds-form-element__label" for="rechercheClinique">Rechercher une clinique</label>
+        <div class="slds-form-element__control">
+            <input type="text" id="rechercheClinique" class="slds-input"
+                   placeholder="Nom ou identifiant (ex. CENTRALE, CLI-0001)..."
+                   onkeyup="{!c.rechercheChange}"/>
+        </div>
+    </div>
+</aura:component>

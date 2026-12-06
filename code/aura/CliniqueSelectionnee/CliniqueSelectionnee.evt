@@ -1,0 +1,4 @@
+<aura:event type="APPLICATION" description="Clinique choisie dans la liste (master)">
+    <aura:attribute name="clinicId" type="String"/>
+    <aura:attribute name="clinicName" type="String"/>
+</aura:event>
